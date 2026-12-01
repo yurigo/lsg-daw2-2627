@@ -1,33 +1,25 @@
+import UserRepository from '../repositories/user.repository.js'
 
+export default class UserManager {
+  private userRepository = new UserRepository()
 
-
-class UserManager {
-  userRepository
-
-  constructor() {
-    this.userRepository = new UserRepository()
+  getAllUsers() {
+    return this.userRepository.getAllUsers()
   }
 
-  getAllUsers(){
-    this.userRepository.getAllUsers();
+  getUser(id: number) {
+    return this.userRepository.getUser(id)
   }
 
-  getUser(id: number ): User{
-
-    return this.userRepository.getById(id);
-
+  insertUser(data: { name: string }) {
+    return this.userRepository.insertUser(data)
   }
 
-  insertUser(user: User){
-      //... etc
+  updateUser(id: number, name: string) {
+    return this.userRepository.updateUser(id, name)
   }
 
-  updateUser(id: number, updateUser: User){
-
+  deleteUser(id: number) {
+    return this.userRepository.deleteUser(id)
   }
-
-  deleteUser(id: number){
-
-  }
-
 }

@@ -1,66 +1,42 @@
-import { users } from '../users.js'
-
-import { Request, Response, NextFunction } from 'express'
+import type { Request, Response } from 'express'
+import UserManager from '../services/user.manager.js'
 
 export default class UsersController {
-  // private int a;
-  // private int b;
+  private um = new UserManager()
 
-  // public UserController(){
-
-  // }
-
-  a
-  b
-  um
-
-  constructor() {
-    this.a = 0
-    this.b = 0
-    this.um = new UserManager();
+  getAllUsers = (_req: Request, res: Response) => {
+    res.json(this.um.getAllUsers())
   }
 
-  getAllUsers(req: Request, res: Response) {
-    res.json(um.getAllUsers())
+  getUser = (req: Request, res: Response) => {
+    const user = this.um.getUser(Number(req.params.ID))
+    if (!user) return res.status(404).json({ message: 'USER NOT FOUND' })
+    return res.json(user)
   }
 
-  getUser(req: Request, res: Response) {
-    // const user = req.DATA?.user
-    // res.json(user)
-
-    const id = parseInt(req.params.ID);
-    const user: User = this.um.getUser(id);
-    res.json(user);
-
-  }
-
-  insertUser(req: Request, res: Response) {
-    const newUser = req.body
-
-    const newID = users.length + 1
-
-    users.push({
-      ...newUser,
-      id: newID,
-    })
-
-    res.status(201).json({ inserted: newID })
-  }
-
-  updateUser(req: Request, res: Response, next: NextFunction) {
-    const dataToChange = req.body
-    const foundElement = req.DATA?.user
-
-    if (!foundElement) {
-      return next('not found')
+  insertUser = (req: Request, res: Response) => {
+    const body: unknown = req.body
+    if (!body || typeof body !== 'object' || !('name' in body) || typeof body.name !== 'string') {
+      return res.status(400).json({ message: 'name is required' })
     }
-
-    foundElement.name = dataToChange.name
-    res.status(200).json({ changed: foundElement })
+    const user = this.um.insertUser({ ...body, name: body.name })
+    return res.status(201).json({ inserted: user.id })
   }
 
-  deleteUser(req: Request, res: Response) {
-    const deleted = users.splice(req.DATA.index, 1)
-    res.json({ message: 'usuario borrado!!' })
+  updateUser = (req: Request, res: Response) => {
+    const body: unknown = req.body
+    if (!body || typeof body !== 'object' || !('name' in body) || typeof body.name !== 'string') {
+      return res.status(400).json({ message: 'name is required' })
+    }
+    const user = this.um.updateUser(Number(req.params.ID), body.name)
+    if (!user) return res.status(404).json({ message: 'USER NOT FOUND' })
+    return res.status(200).json({ changed: user })
+  }
+
+  deleteUser = (req: Request, res: Response) => {
+    if (!this.um.deleteUser(Number(req.params.ID))) {
+      return res.status(404).json({ message: 'USER NOT FOUND' })
+    }
+    return res.json({ message: 'usuario borrado!!' })
   }
 }

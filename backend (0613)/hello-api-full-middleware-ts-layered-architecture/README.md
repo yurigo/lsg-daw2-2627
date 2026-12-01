@@ -1,15 +1,13 @@
-# Boilerplate NodeJS 🚀
+# Hello API — arquitectura por capas
 
-Este repositorio es el punto de partida ideal para proyectos de Node.js que deseen seguir buenas prácticas de desarrollo. Incluye un ejemplo práctico de un CRUD implementado utilizando el patrón de repositorio y una arquitectura de controlador–servicio, lo que facilita la escalabilidad y el mantenimiento del código.
+Este ejemplo Express implementa un CRUD de usuarios con controlador, servicio y repositorio, y rutas para restaurantes y menús. Los datos se mantienen en memoria y se pierden al reiniciar; no se necesita MongoDB.
+
+Las rutas están bajo `/api/v1/users` y `/api/v1/restaurants`. Las de restaurantes requieren la cabecera `x-api-key: daw2`. Las operaciones POST y PUT aceptan JSON con `name`; al crear un restaurante también se puede enviar `menus` como una lista de IDs numéricos. `GET /api/v1/restaurants/:ID/menus` devuelve los menús asociados.
 
 ## 🌟 Características
 
 - **Express ⚡:** Framework minimalista y flexible para construir APIs y aplicaciones web.
-- **Joi 📏:** Validador de datos robusto que asegura que las entradas cumplan con la estructura y tipos requeridos.
 - **TypeScript ⚛:** Tipado estático que mejora la calidad y escalabilidad del código.
-- **Mongoose 🗄️:** ODM para gestionar bases de datos MongoDB de forma sencilla y estructurada.
-- **Pino 🚀:** Logger de alto rendimiento que genera logs estructurados para facilitar la depuración y el monitoreo.
-- **JWT & Bcrypt 🔐:** Autenticación segura mediante JSON Web Tokens y hashing de contraseñas.
 - **CRUD de ejemplo:** Un ejemplo práctico de CRUD implementado usando el patrón de repositorio y una arquitectura de controlador–servicio, demostrando un código limpio y modular.
 
 ## 🔧 Tecnologías utilizadas
@@ -17,57 +15,27 @@ Este repositorio es el punto de partida ideal para proyectos de Node.js que dese
 - **Node.js:** Plataforma para ejecutar JavaScript en el servidor.
 - **Express:** Framework para construir APIs REST.
 - **TypeScript:** Superconjunto de JavaScript que añade tipado estático.
-- **Prisma & Mongoose:** Herramientas para el manejo de la base de datos.
-- **Pino:** Logger estructurado de alto rendimiento.
-- **Joi:** Validación de datos.
-- **JSON Web Tokens (JWT):** Autenticación basada en tokens.
-- **Bcrypt:** Hashing de contraseñas.
+- **Jest y Supertest:** Pruebas de la API.
 
 ## 🚀 Configuración inicial
 
-### 1. Clonar o usar la plantilla
+### 1. Configurar las variables de entorno
 
-En vez de clonar este repositorio directamente, haz clic en el botón **"Use this template"** en GitHub para crear un nuevo repositorio basado en esta plantilla.
-
-### 2. Configurar las variables de entorno
-
-Copia el archivo `.env.example` a `.env` y actualiza los valores según tu entorno:
+Copia el archivo `.env.example` a `.env` para `pnpm dev` o `pnpm start:local`. La aplicación solo utiliza `PORT` (por defecto, 3000):
 
 ```bash
 cp .env.example .env
 ```
 
-Ejemplo parcial de archivo `.env`:
-
-```dotenv
-# Port on which the server will run.
-PORT=3000  # Change if needed.
-
-# Logging level for the application.
-# Options: debug, info, warn, error. For production, consider setting this to "info" or "warn".
-LOG_LEVEL=debug
-
-# Secret key used for signing tokens and other cryptographic operations.
-SECRET_KEY=<your-secret-key>
-
-# Database connection URL.
-# For MongoDB Atlas:
-DATABASE_URL=mongodb+srv://<username>:<password>@<cluster-url>/<dbname>?retryWrites=true&w=majority&appName=<cluster-name>
-# For local MongoDB instance, uncomment the following:
-# DATABASE_URL=mongodb://127.0.0.1:27017/<dbname>
-# For PostgreSQL, uncomment the following:
-# DATABASE_URL=postgresql://<username>:<password>@<host>:5432/<dbname>?sslmode=require
-```
-
-Para ver la configuración completa, revisa el archivo `.env.sample` en la raíz del proyecto.
-
-### 3. Instalar dependencias
+### 2. Instalar dependencias
 
 Instala las dependencias del proyecto con **pnpm**:
 
 ```bash
 pnpm install
 ```
+
+Ejecuta `pnpm dev` para desarrollo, o `pnpm build` seguido de `pnpm start` para ejecutar JavaScript compilado. Usa `pnpm start:local` para cargar `.env` con el código compilado. Ejecuta las pruebas con `pnpm test`.
 
 ## 📜 Comandos npm
 
@@ -134,7 +102,7 @@ El código de ejemplo implementa un CRUD utilizando una arquitectura en tres cap
   Contiene la lógica de negocio, validaciones y transformaciones. Utiliza el patrón de repositorio para interactuar con la base de datos.
 
 - **Repositorio:**
-  Implementa el acceso directo a la base de datos utilizando patrones genéricos y específicos (por ejemplo, Mongoose o Prisma).
+  Gestiona el acceso a la colección de usuarios en memoria.
 
 Esta estructura permite un código modular, escalable y de fácil mantenimiento.
 
