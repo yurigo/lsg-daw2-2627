@@ -7,7 +7,7 @@ import { validarCabeceras } from '../middlewares/validateHeaders.middleware.js'
 
 const router: Router = express.Router()
 
-router.use('users', usersRouter)
-router.use('restaurants', validarCabeceras, restaurantsRouter)
+router.use('/users', usersRouter)
+router.use('/restaurants', validarCabeceras, restaurantsRouter)
 
 export default router

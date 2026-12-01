@@ -1,121 +1,54 @@
-import { restaurants } from "../restaurant.js";
-import { menus } from "../menus.js";
+import express from 'express'
+import { restaurants } from '../data/restaurant.js'
+import { menus } from '../data/menus.js'
 
-import type { Router } from "express";
-// import { validarCabeceras } from "../middlewares/validateHeaders.middleware.js";
+const router = express.Router()
 
-import express from 'express';
-
-const router: Router = express.Router();
-
-// This copied router uses the users array despite its /restaurants URL prefix.
-// router.get('/events', (req, res) => {
-//   res.send('events');
-// });
-
-
-
-// router.use(validarCabeceras)
-
-
-router.get("/", (request, response) => {
-    //request.
-    response.json(restaurants)
+router.get('/', (_req, res) => {
+  res.json(restaurants)
 })
 
-router.get("/:ID", (request, response) => {
-
-    const id = Number(request.params.ID);
-
-    const restaurant = restaurants.find((elementoVisitado) => {
-        return elementoVisitado.id === id;
-    })
-
-    if (!restaurant) return response.status(404).json({ message: "restaurante no encontrado" })
-
-    response.json(restaurant);
+router.get('/:ID', (req, res) => {
+  const restaurant = restaurants.find(item => String(item.id) === req.params.ID)
+  if (!restaurant) return res.status(404).json({ message: 'restaurante no encontrado' })
+  return res.json(restaurant)
 })
 
-// Append request fields with a generated ID and report a successful creation.
-router.post("/", (req, res) => {
-    const newRestaurant = req.body;
-
-    const newID = restaurants.length + 1;
-
-    restaurants.push({
-        ...newRestaurant,
-        id: newID,
-    });
-
-    res.status(201).json({ inserted: newID })
-});
-
-// Change the matched entry's name; missing IDs are not guarded in this example.
-router.put("/:ID", (req, res, next) => {
-
-    const dataToChange = req.body;
-    const idToFind = Number(req.params.ID);
-
-    const foundElement = restaurants.find((elem) => {
-        return elem.id === idToFind;
-    })
-
-    if (!foundElement) {
-        return next("no se ha encontrado!!!!")
-    }
-
-    foundElement.name = dataToChange.name;
-
-    res.status(200).json({ changed: foundElement });
-});
-
-// Remove an entry by its index in the shared array.
-router.delete("/:ID", (req, res) => {
-
-    const id = Number(req.params.ID);
-
-    const restaurantIndex = restaurants.findIndex((elementoVisitado) => {
-        //return true;
-        return elementoVisitado.id === id;
-    })
-
-    if (restaurantIndex === -1) {
-        return res.status(404).json({ "error": "id not found" })
-    }
-
-    const deleted = restaurants.splice(restaurantIndex, 1);
-
-    res.json({ "message": "restaurante borrado!!" });
-});
-
-
-router.get("/:ID/menus", (req, res) => {
-    const restaurantID = Number(req.params.ID);
-
-
-    const restaurant = restaurants.find((elementoVisitado) => {
-        return elementoVisitado.id === restaurantID;
-    })
-
-    if (!restaurant) return res.status(404).json({ message: "restaurante no encontrado" })
-
-    // restaurant.menus    
-
-    // const menusDelRestaurante = menus.filter(m => {
-    //     return restaurant.menus.includes(m.id);
-    // })
-
-    if (!restaurant.menus) {
-        return undefined;
-    }
-
-    const menusDelRestaurante = restaurant.menus.map(m => {
-        return menus.find((elem) => elem.id === m)
-    })
-
-
-    res.json(menusDelRestaurante)
+router.post('/', (req, res) => {
+  const body: unknown = req.body
+  if (!body || typeof body !== 'object' || !('name' in body) || typeof body.name !== 'string') {
+    return res.status(400).json({ message: 'name is required' })
+  }
+  if ('menus' in body && (!Array.isArray(body.menus) || !body.menus.every((id: unknown) => typeof id === 'number'))) {
+    return res.status(400).json({ message: 'menus must be an array of IDs' })
+  }
+  const id = Math.max(0, ...restaurants.map(item => typeof item.id === 'number' ? item.id : 0)) + 1
+  restaurants.push({ ...body, id, name: body.name })
+  return res.status(201).json({ inserted: id })
 })
 
+router.put('/:ID', (req, res) => {
+  const restaurant = restaurants.find(item => String(item.id) === req.params.ID)
+  if (!restaurant) return res.status(404).json({ message: 'restaurante no encontrado' })
+  const body: unknown = req.body
+  if (!body || typeof body !== 'object' || !('name' in body) || typeof body.name !== 'string') {
+    return res.status(400).json({ message: 'name is required' })
+  }
+  restaurant.name = body.name
+  return res.json({ changed: restaurant })
+})
 
-export default router;
+router.delete('/:ID', (req, res) => {
+  const index = restaurants.findIndex(item => String(item.id) === req.params.ID)
+  if (index === -1) return res.status(404).json({ error: 'id not found' })
+  restaurants.splice(index, 1)
+  return res.json({ message: 'restaurante borrado!!' })
+})
+
+router.get('/:ID/menus', (req, res) => {
+  const restaurant = restaurants.find(item => String(item.id) === req.params.ID)
+  if (!restaurant) return res.status(404).json({ message: 'restaurante no encontrado' })
+  return res.json((restaurant.menus ?? []).map(id => menus.find(menu => menu.id === id)))
+})
+
+export default router

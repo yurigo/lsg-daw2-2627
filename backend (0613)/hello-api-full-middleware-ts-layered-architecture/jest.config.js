@@ -6,10 +6,10 @@ export default {
     '^.+\\.[tj]sx?$': [
       'ts-jest',
       {
-        useESM: true,
+        tsconfig: { module: 'CommonJS', moduleResolution: 'Node', rootDir: '.' },
       },
     ],
   },
-  extensionsToTreatAsEsm: ['.ts'],
+  moduleNameMapper: { '^(\\.{1,2}/.*)\\.js$': '$1' },
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json'],
 };
