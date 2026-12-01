@@ -10,9 +10,9 @@ export default class UserRepository {
     return users.find(user => user.id === id)
   }
 
-  insertUser(name: string): User {
+  insertUser(data: { name: string }): User {
     const id = Math.max(0, ...users.map(user => user.id)) + 1
-    const user = { id, name }
+    const user = { ...data, id }
     users.push(user)
     return user
   }

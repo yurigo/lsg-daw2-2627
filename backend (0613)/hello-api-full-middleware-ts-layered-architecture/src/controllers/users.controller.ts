@@ -19,7 +19,7 @@ export default class UsersController {
     if (!body || typeof body !== 'object' || !('name' in body) || typeof body.name !== 'string') {
       return res.status(400).json({ message: 'name is required' })
     }
-    const user = this.um.insertUser(body.name)
+    const user = this.um.insertUser({ ...body, name: body.name })
     return res.status(201).json({ inserted: user.id })
   }
 

@@ -6,11 +6,11 @@ describe('users API', () => {
     const list = await request(app).get('/api/v1/users').expect(200)
     expect(list.body).toEqual(expect.arrayContaining([{ id: 1, name: 'Alice' }]))
 
-    const created = await request(app).post('/api/v1/users').send({ name: 'Erin' }).expect(201)
+    const created = await request(app).post('/api/v1/users').send({ name: 'Erin', role: 'student', id: 1 }).expect(201)
     const id = created.body.inserted as number
-    await request(app).get(`/api/v1/users/${id}`).expect(200, { id, name: 'Erin' })
+    await request(app).get(`/api/v1/users/${id}`).expect(200, { id, name: 'Erin', role: 'student' })
     await request(app).put(`/api/v1/users/${id}`).send({ name: 'Eva' }).expect(200, {
-      changed: { id, name: 'Eva' },
+      changed: { id, name: 'Eva', role: 'student' },
     })
     await request(app).delete(`/api/v1/users/${id}`).expect(200)
     await request(app).get(`/api/v1/users/${id}`).expect(404)

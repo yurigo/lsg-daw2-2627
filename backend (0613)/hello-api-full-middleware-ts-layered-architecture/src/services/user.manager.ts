@@ -11,8 +11,8 @@ export default class UserManager {
     return this.userRepository.getUser(id)
   }
 
-  insertUser(name: string) {
-    return this.userRepository.insertUser(name)
+  insertUser(data: { name: string }) {
+    return this.userRepository.insertUser(data)
   }
 
   updateUser(id: number, name: string) {
