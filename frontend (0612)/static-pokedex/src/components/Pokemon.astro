@@ -1,0 +1,21 @@
+---
+const usuario = {
+  nombre: "Yuri",
+  edad: 100,
+};
+
+const { edad, nombre } = usuario;
+
+// const { pokemonName } = Astro.props;
+// const pokemonName = Astro.props.pokemonName;
+// const aaa = Astro.props.algoMas;
+
+const { pokemonID, pokemonName, algoMas } = Astro.props;
+---
+
+<a href={`/pokemons/${pokemonID}`}>
+  <h2>{pokemonName}</h2>
+</a>
+
+<h2>{algoMas}</h2>
+<p>contenido</p>
