@@ -15,6 +15,7 @@ each folder before running or modifying its code.
 | `frontend (0612)/hello-functions` | Functions, parameters, scope, and closures | [Functions guide](frontend%20%280612%29/hello-functions/README.md) |
 | `frontend (0612)/hello-vite` | Vite modules and p5.js instance mode | [Vite guide](frontend%20%280612%29/hello-vite/README.md) |
 | `frontend (0612)/hello-astro` | Astro pages, layouts, and components | [Astro guide](frontend%20%280612%29/hello-astro/README.md) |
+| `frontend (0612)/static-pokedex` | Static Pokémon pages generated with Astro and PokéAPI | [Pokédex guide](frontend%20%280612%29/static-pokedex/README.md) |
 | `backend (0613)/hello-world-node` | Running JavaScript with Node.js | [Node guide](backend%20%280613%29/hello-world-node/README.md) |
 | `backend (0613)/hello-api-full-middleware` | Express routers, middleware, and HTTP endpoints (JavaScript) | [API guide](backend%20%280613%29/hello-api-full-middleware/README.md) |
 | `backend (0613)/hello-api-full-middleware-ts` | Express routers, middleware, and HTTP endpoints (TypeScript) | [API guide](backend%20%280613%29/hello-api-full-middleware-ts/README.md) |
@@ -31,6 +32,10 @@ install` before using their scripts.
 - `hello-astro` is an Astro site. Run `pnpm dev` to start its development
   server or `pnpm build` to build it. It requires Node.js 22.23.4 or newer and
   fetches Pokémon data from the PokeAPI for its home page.
+- `static-pokedex` is an Astro site that generates a Pokémon list and static
+  detail pages from PokéAPI. Run `pnpm dev` to start it or `pnpm build` to
+  generate the pages; it also requires internet access and Node.js 22.23.4 or
+  newer.
 - `hello-functions` and `hello-clases` are static examples. Open their
   `index.html` files in a browser; `hello-clases` loads p5.js from a CDN and
   therefore needs network access.
