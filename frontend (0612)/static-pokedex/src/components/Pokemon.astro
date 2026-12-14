@@ -1,21 +1,47 @@
 ---
-const usuario = {
-  nombre: "Yuri",
-  edad: 100,
-};
-
-const { edad, nombre } = usuario;
-
-// const { pokemonName } = Astro.props;
-// const pokemonName = Astro.props.pokemonName;
-// const aaa = Astro.props.algoMas;
-
-const { pokemonID, pokemonName, algoMas } = Astro.props;
+const { pokemonID, pokemonName } = Astro.props;
+const img = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemonID}.png`;
 ---
 
-<a href={`/pokemons/${pokemonID}`}>
+<a class="card" href={`/pokemons/${pokemonID}`}>
+  <span class="num">#{String(pokemonID).padStart(4, "0")}</span>
+  <img src={img} alt={pokemonName} loading="lazy" width="120" height="120" />
   <h2>{pokemonName}</h2>
 </a>
 
-<h2>{algoMas}</h2>
-<p>contenido</p>
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+  .num {
+    align-self: flex-end;
+    font-size: 0.8rem;
+    color: #888;
+  }
+  img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    text-transform: capitalize;
+  }
+</style>
